@@ -15,7 +15,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="wa.it API",
+    title="inlineApp API",
     version="1.0.0",
     lifespan=lifespan,
 )

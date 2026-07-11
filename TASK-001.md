@@ -26,7 +26,7 @@ Get a running FastAPI connected to PostgreSQL via Prisma, with JWT auth scaffold
 - `schemas.py`: RegisterRequest, LoginRequest, TokenResponse (Pydantic models)
 
 ### 5. App Entrypoint (`api/app/main.py`)
-- FastAPI(title="wa.it API", version="1.0.0")
+- FastAPI(title="inlineApp API", version="1.0.0")
 - CORS middleware (allow SPA origin)
 - Lifespan: init Prisma client on startup, disconnect on shutdown
 - Include auth router under /api/v1 prefix

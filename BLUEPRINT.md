@@ -1,4 +1,4 @@
-# wa.it — Project Blueprint
+# inlineApp — Project Blueprint
 
 ## Overview
 B2B SaaS for appointment scheduling. Minimalist queue and appointment management for frontline teams.
@@ -15,7 +15,7 @@ B2B SaaS for appointment scheduling. Minimalist queue and appointment management
 
 ## Monorepo Structure
 ```
-wa.it/
+inlineApp/
 ├── api/                # FastAPI application
 │   ├── app/
 │   │   ├── main.py         # App entrypoint, CORS, lifespan

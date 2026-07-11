@@ -6,7 +6,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: "postgresql://wait:wait@db:5432/wait"
+      DATABASE_URL: "postgresql://inlineapp:inlineapp@db:5432/inlineapp"
       JWT_SECRET: "change-me-in-production"
     depends_on:
       db:
@@ -15,13 +15,13 @@ services:
   db:
     image: postgres:16-slim
     environment:
-      POSTGRES_USER: wait
-      POSTGRES_PASSWORD: wait
-      POSTGRES_DB: wait
+      POSTGRES_USER: inlineapp
+      POSTGRES_PASSWORD: inlineapp
+      POSTGRES_DB: inlineapp
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U wait"]
+      test: ["CMD-SHELL", "pg_isready -U inlineapp"]
       interval: 5s
       timeout: 5s
       retries: 5
