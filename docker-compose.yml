@@ -1,0 +1,30 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: ../docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: "postgresql://wait:wait@db:5432/wait"
+      JWT_SECRET: "change-me-in-production"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-slim
+    environment:
+      POSTGRES_USER: wait
+      POSTGRES_PASSWORD: wait
+      POSTGRES_DB: wait
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wait"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_data:
